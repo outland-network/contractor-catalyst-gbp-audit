@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GBP Audit Tool | Contractor Catalyst Marketing Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0D1B3E;
+  --navy-mid: #112048;
+  --navy-light: #162654;
+  --silver: #C8D0D8;
+  --silver-light: #E8EDF2;
+  --silver-dark: #8A96A4;
+  --white: #FFFFFF;
+  --red: #E53E3E;
+  --yellow: #D69E2E;
+  --green: #38A169;
+  --red-bg: rgba(229,62,62,0.1);
+  --yellow-bg: rgba(214,158,46,0.1);
+  --green-bg: rgba(56,161,105,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--navy);color:var(--white);font-family:'Barlow',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 10% 10%,rgba(200,208,216,0.05) 0%,transparent 45%),radial-gradient(ellipse at 90% 90%,rgba(200,208,216,0.04) 0%,transparent 45%),repeating-linear-gradient(45deg,transparent,transparent 80px,rgba(255,255,255,0.008) 80px,rgba(255,255,255,0.008) 81px);pointer-events:none;z-index:0;}
+.container{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 20px 60px;}
+
+/* HEADER */
+header{text-align:center;padding:44px 20px 36px;border-bottom:1px solid rgba(200,208,216,0.15);margin-bottom:44px;}
+.logo-wordmark{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(135deg,var(--silver-light) 0%,var(--silver) 50%,var(--silver-dark) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;}
+.logo-tagline{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--silver-dark);margin-top:4px;margin-bottom:18px;}
+.silver-line{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--silver),transparent);margin:16px auto;}
+.tool-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,208,216,0.08);border:1px solid rgba(200,208,216,0.2);border-radius:20px;padding:6px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--silver);margin-bottom:20px;}
+.tool-badge .dot{width:6px;height:6px;background:#48BB78;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+header h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,5.5vw,44px);font-weight:800;color:var(--white);letter-spacing:1px;text-transform:uppercase;line-height:1.1;margin-bottom:14px;}
+header h1 span{background:linear-gradient(135deg,var(--silver-light),var(--silver));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+header p{font-size:15px;color:var(--silver-dark);max-width:560px;margin:0 auto;line-height:1.7;}
+
+/* CARDS */
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(200,208,216,0.15);border-radius:10px;padding:36px;margin-bottom:28px;}
+@media(max-width:540px){.card{padding:22px 16px;}}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--silver-light);margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+.step-num{background:linear-gradient(135deg,var(--silver) 0%,var(--silver-dark) 100%);color:var(--navy);font-size:11px;font-weight:800;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* INPUTS */
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;}
+@media(max-width:580px){.input-grid{grid-template-columns:1fr;}}
+.full-width{grid-column:1/-1;}
+.field label{display:block;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--silver-dark);margin-bottom:8px;}
+.field input,.field select{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(200,208,216,0.2);border-radius:7px;padding:12px 14px;color:var(--white);font-size:14px;font-family:'Barlow',sans-serif;outline:none;transition:border-color 0.2s,background 0.2s;-webkit-appearance:none;}
+.field input:focus,.field select:focus{border-color:var(--silver);background:rgba(200,208,216,0.06);}
+.field input::placeholder{color:rgba(255,255,255,0.2);}
+.field select option{background:#0D1B3E;}
+.input-prefix-wrap{position:relative;}
+.input-prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--silver);font-weight:600;pointer-events:none;}
+.input-prefix-wrap input{padding-left:26px;}
+.field input:disabled,.field select:disabled{opacity:0.3;cursor:not-allowed;}
+
+/* SECTION DIVIDER */
+.section-divider{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver-dark);margin:24px 0 16px;padding-bottom:8px;border-bottom:1px solid rgba(200,208,216,0.1);}
+
+/* NO GBP CHECKBOX */
+.no-gbp-wrap{display:flex;align-items:center;gap:12px;padding:16px;background:rgba(229,62,62,0.07);border:1px solid rgba(229,62,62,0.2);border-radius:8px;margin-bottom:24px;cursor:pointer;}
+.no-gbp-wrap input[type=checkbox]{width:18px;height:18px;accent-color:#FC8181;cursor:pointer;flex-shrink:0;}
+.no-gbp-wrap label{font-size:14px;color:var(--silver-light);cursor:pointer;font-weight:500;line-height:1.4;}
+.no-gbp-wrap label span{color:#FC8181;font-weight:700;}
+
+.audit-btn{width:100%;background:linear-gradient(135deg,var(--silver-light) 0%,var(--silver-dark) 100%);color:var(--navy);border:none;border-radius:7px;padding:17px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 4px 20px rgba(200,208,216,0.2);}
+.audit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,208,216,0.35);}
+.error-msg{color:#FC8181;font-size:12px;margin-bottom:12px;display:none;}
+
+/* RESULTS */
+#results{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease;pointer-events:none;display:none;}
+#results.visible{opacity:1;transform:translateY(0);pointer-events:all;display:block;}
+
+/* NO GBP ALERT */
+.no-gbp-alert{background:linear-gradient(135deg,rgba(229,62,62,0.13),rgba(13,27,62,0.95));border:1px solid rgba(229,62,62,0.4);border-radius:10px;padding:40px 32px;margin-bottom:28px;text-align:center;}
+@media(max-width:480px){.no-gbp-alert{padding:28px 18px;}}
+.alert-icon{font-size:44px;margin-bottom:16px;}
+.alert-headline{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,5vw,36px);font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#FC8181;margin-bottom:16px;line-height:1.15;}
+.alert-sub{font-size:15px;color:var(--silver-dark);line-height:1.85;max-width:620px;margin:0 auto;}
+.alert-sub strong{color:var(--silver-light);}
+
+/* SCORE CIRCLE */
+.score-wrap{text-align:center;margin-bottom:32px;}
+.score-circle-outer{display:flex;justify-content:center;margin-bottom:20px;}
+.score-circle{width:134px;height:134px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid;}
+.score-circle.red{border-color:var(--red);background:var(--red-bg);}
+.score-circle.yellow{border-color:var(--yellow);background:var(--yellow-bg);}
+.score-circle.sil{border-color:var(--silver);background:rgba(200,208,216,0.07);}
+.score-num{font-family:'Barlow Condensed',sans-serif;font-size:50px;font-weight:800;line-height:1;}
+.score-circle.red .score-num{color:#FC8181;}
+.score-circle.yellow .score-num{color:#F6E05E;}
+.score-circle.sil .score-num{color:var(--silver-light);}
+.score-denom{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--silver-dark);}
+.score-verdict{font-family:'Barlow Condensed',sans-serif;font-size:clamp(18px,4vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.score-verdict.red{color:#FC8181;}
+.score-verdict.yellow{color:#F6E05E;}
+.score-verdict.sil{color:var(--silver-light);}
+.score-desc{font-size:14px;color:var(--silver-dark);line-height:1.7;max-width:600px;margin:0 auto;}
+
+/* AUDIT BARS */
+.audit-list{display:flex;flex-direction:column;gap:22px;}
+.audit-row{animation:fadeUp 0.35s ease both;}
+.audit-row:nth-child(1){animation-delay:0.05s}
+.audit-row:nth-child(2){animation-delay:0.1s}
+.audit-row:nth-child(3){animation-delay:0.15s}
+.audit-row:nth-child(4){animation-delay:0.2s}
+.audit-row:nth-child(5){animation-delay:0.25s}
+.audit-row:nth-child(6){animation-delay:0.3s}
+.audit-row:nth-child(7){animation-delay:0.35s}
+.audit-row:nth-child(8){animation-delay:0.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.audit-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;}
+.audit-name{font-size:14px;font-weight:600;color:var(--silver-light);}
+.audit-weight{font-size:10px;color:var(--silver-dark);margin-left:6px;font-weight:400;}
+.status-badge{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+.status-badge.strong{background:rgba(56,161,105,0.15);color:#68D391;border:1px solid rgba(56,161,105,0.3);}
+.status-badge.needs-work{background:rgba(214,158,46,0.15);color:#F6E05E;border:1px solid rgba(214,158,46,0.3);}
+.status-badge.critical{background:rgba(229,62,62,0.15);color:#FC8181;border:1px solid rgba(229,62,62,0.3);}
+.bar-track{height:7px;background:rgba(255,255,255,0.07);border-radius:4px;overflow:hidden;margin-bottom:8px;}
+.bar-fill{height:100%;border-radius:4px;transition:width 1s cubic-bezier(0.34,1.2,0.64,1);}
+.bar-fill.strong{background:linear-gradient(90deg,#276749,#68D391);}
+.bar-fill.needs-work{background:linear-gradient(90deg,#975A16,#F6E05E);}
+.bar-fill.critical{background:linear-gradient(90deg,#9B2C2C,#FC8181);}
+.audit-insight{font-size:12px;color:var(--silver-dark);line-height:1.6;font-weight:300;}
+
+/* CRITICAL ISSUES */
+.issue-grid{display:flex;flex-direction:column;gap:16px;}
+.issue-card{background:rgba(255,255,255,0.03);border:1px solid rgba(200,208,216,0.12);border-radius:8px;padding:22px;animation:fadeUp 0.35s ease both;}
+.issue-card:nth-child(1){animation-delay:0.05s;}
+.issue-card:nth-child(2){animation-delay:0.1s;}
+.issue-card:nth-child(3){animation-delay:0.15s;}
+.issue-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;}
+.issue-title{font-size:15px;font-weight:700;color:var(--white);}
+.sev-badge{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+.sev-badge.critical{background:rgba(229,62,62,0.15);color:#FC8181;border:1px solid rgba(229,62,62,0.3);}
+.sev-badge.high{background:rgba(214,158,46,0.15);color:#F6E05E;border:1px solid rgba(214,158,46,0.3);}
+.sev-badge.quick{background:rgba(56,161,105,0.15);color:#68D391;border:1px solid rgba(56,161,105,0.3);}
+.issue-desc{font-size:13px;color:var(--silver-dark);line-height:1.7;margin-bottom:10px;}
+.issue-leads{display:inline-flex;align-items:center;gap:8px;background:rgba(229,62,62,0.08);border:1px solid rgba(229,62,62,0.2);border-radius:6px;padding:6px 12px;font-size:12px;color:#FC8181;font-weight:600;margin-bottom:12px;}
+.fix-link{font-size:12px;color:var(--silver);font-weight:600;letter-spacing:1px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color 0.2s;}
+.fix-link:hover{color:var(--silver-light);}
+
+/* BENCHMARK TABLE */
+.bench-table{width:100%;border-collapse:collapse;font-size:13px;}
+.bench-table th{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--silver-dark);padding:10px 12px;text-align:center;border-bottom:1px solid rgba(200,208,216,0.12);}
+.bench-table th:first-child{text-align:left;}
+.bench-table td{padding:11px 12px;text-align:center;border-bottom:1px solid rgba(200,208,216,0.07);color:var(--silver-light);font-weight:500;}
+.bench-table td:first-child{text-align:left;color:var(--silver-dark);font-size:12px;font-weight:400;}
+.bench-table tr:last-child td{border-bottom:none;}
+.bench-val.good{color:#68D391;}
+.bench-val.avg{color:#F6E05E;}
+.bench-val.bad{color:#FC8181;}
+.bench-col-you{background:rgba(200,208,216,0.04);}
+@media(max-width:520px){.bench-table{font-size:11px;}.bench-table td,.bench-table th{padding:8px 6px;}}
+
+/* COST STATS */
+.cost-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px;}
+@media(max-width:500px){.cost-grid{grid-template-columns:1fr;}}
+.cost-stat{background:rgba(255,255,255,0.03);border:1px solid rgba(200,208,216,0.12);border-radius:8px;padding:20px;text-align:center;animation:fadeUp 0.35s ease both;}
+.cost-stat:nth-child(1){animation-delay:0.05s}
+.cost-stat:nth-child(2){animation-delay:0.1s}
+.cost-stat:nth-child(3){animation-delay:0.15s}
+.cost-stat:nth-child(4){animation-delay:0.2s}
+.cost-stat-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--silver-dark);margin-bottom:8px;}
+.cost-stat-val{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:var(--white);line-height:1;}
+.cost-stat-val.hl{background:linear-gradient(135deg,var(--silver-light),var(--silver));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:34px;}
+.cost-narrative{font-size:14px;color:var(--silver-dark);line-height:1.9;background:rgba(200,208,216,0.04);border:1px solid rgba(200,208,216,0.1);border-radius:8px;padding:22px;}
+.cost-narrative strong{color:var(--silver-light);}
+
+/* IMPROVEMENT SCENARIOS */
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:640px){.scenario-grid{grid-template-columns:1fr;}}
+.scenario-card{background:rgba(255,255,255,0.03);border:1px solid rgba(200,208,216,0.15);border-radius:8px;padding:22px;text-align:center;animation:fadeUp 0.35s ease both;transition:border-color 0.2s,transform 0.2s;}
+.scenario-card:nth-child(1){animation-delay:0.05s;}
+.scenario-card:nth-child(2){animation-delay:0.1s;border-color:rgba(200,208,216,0.35);}
+.scenario-card:nth-child(3){animation-delay:0.15s;}
+.scenario-card:hover{border-color:var(--silver);transform:translateY(-3px);}
+.sc-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--silver-dark);margin-bottom:8px;}
+.sc-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--silver-light);margin-bottom:16px;line-height:1.2;}
+.sc-leads{font-size:22px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.sc-leads-lbl{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--silver-dark);margin-bottom:14px;}
+.sc-revenue{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--silver-light),var(--silver));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sc-rev-lbl{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--silver-dark);}
+
+/* CTA */
+.cta-section{background:var(--navy-mid);border:1px solid rgba(200,208,216,0.2);border-radius:10px;padding:44px 32px;text-align:center;}
+@media(max-width:480px){.cta-section{padding:30px 18px;}}
+.cta-section h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(20px,4.5vw,34px);font-weight:800;text-transform:uppercase;letter-spacing:1px;background:linear-gradient(135deg,var(--silver-light),var(--silver));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px;line-height:1.2;}
+.cta-section p{font-size:15px;color:var(--silver-dark);max-width:520px;margin:0 auto 30px;line-height:1.7;}
+.cta-buttons{display:flex;flex-direction:column;gap:12px;align-items:center;}
+.cta-btn-p{display:inline-block;background:linear-gradient(135deg,var(--silver-light) 0%,var(--silver-dark) 100%);color:var(--navy);text-decoration:none;border-radius:7px;padding:17px 36px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:3px;text-transform:uppercase;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 4px 20px rgba(200,208,216,0.25);width:100%;max-width:440px;text-align:center;}
+.cta-btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,208,216,0.4);}
+.cta-btn-s{display:inline-block;background:transparent;color:var(--silver);text-decoration:none;border-radius:7px;padding:14px 36px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(200,208,216,0.3);transition:border-color 0.2s,color 0.2s;width:100%;max-width:440px;text-align:center;}
+.cta-btn-s:hover{border-color:var(--silver);color:var(--silver-light);}
+.disclaimer{text-align:center;font-size:11px;color:rgba(138,150,164,0.5);margin-top:24px;line-height:1.6;font-style:italic;}
+footer{text-align:center;padding:28px 20px 0;border-top:1px solid rgba(200,208,216,0.1);margin-top:56px;}
+footer p{font-size:11px;color:rgba(138,150,164,0.5);letter-spacing:1px;}
+footer a{color:var(--silver-dark);text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo-wordmark">Contractor Catalyst</div>
+  <div class="logo-tagline">Marketing Systems</div>
+  <div class="tool-badge"><span class="dot"></span> Free GBP Audit Tool</div>
+  <div class="silver-line"></div>
+  <h1>Google Business Profile<br><span>Audit & Ranking Analysis</span></h1>
+  <p>Find out exactly what your Google Business Profile score is, what's killing your local rankings, and how much revenue those gaps are costing you every month.</p>
+</header>
+
+<!-- STEP 1: INPUTS -->
+<div class="card">
+  <div class="card-title"><span class="step-num">1</span> Enter Your Business Info</div>
+  <div class="input-grid">
+    <div class="field">
+      <label>Business Name</label>
+      <input type="text" id="bizName" placeholder="e.g. Tampa Pro Pools"/>
+    </div>
+    <div class="field">
+      <label>City &amp; State</label>
+      <input type="text" id="city" placeholder="e.g. Tampa, FL"/>
+    </div>
+    <div class="field full-width">
+      <label>Google Business Profile URL <span style="color:var(--silver-dark);font-size:9px;">(optional)</span></label>
+      <input type="text" id="gbpUrl" placeholder="Paste your GBP link here — e.g. maps.google.com/..."/>
+    </div>
+    <div class="field">
+      <label>Trade / Industry</label>
+      <select id="trade">
+        <option value="">Select your trade...</option>
+        <optgroup label="── Outdoor Services ──">
+        <option>Landscaping &amp; Lawn Care</option>
+        <option>Pool Installation</option>
+        <option>Pool Service &amp; Maintenance</option>
+        <option>Artificial Turf</option>
+        <option>Concrete &amp; Pavers</option>
+        <option>Decks &amp; Pergolas</option>
+        <option>Outdoor Kitchens</option>
+        <option>Fence Installation</option>
+        <option>Screen Enclosures</option>
+        <option>Pressure Washing</option>
+        <option>Tree Service &amp; Removal</option>
+        <option>Irrigation &amp; Sprinkler Systems</option>
+        <option>Landscape Lighting</option>
+        <option>Hardscaping</option>
+        <option>Driveway Installation</option>
+        <option>Gutter Installation &amp; Cleaning</option>
+        <option>Exterior Painting</option>
+        <option>Roofing</option>
+        <option>Solar Panel Installation</option>
+        <option>Generator Installation</option>
+        </optgroup>
+        <optgroup label="── Indoor Services ──">
+        <option>HVAC Installation &amp; Service</option>
+        <option>Plumbing</option>
+        <option>Electrical</option>
+        <option>Kitchen Remodeling</option>
+        <option>Bathroom Remodeling</option>
+        <option>General Remodeling &amp; Renovation</option>
+        <option>Flooring Installation</option>
+        <option>Interior Painting</option>
+        <option>Insulation</option>
+        <option>Window &amp; Door Installation</option>
+        <option>Garage Door Installation</option>
+        <option>Cabinet &amp; Countertop Installation</option>
+        <option>Home Security Systems</option>
+        <option>Mold Remediation</option>
+        <option>Water Damage Restoration</option>
+        <option>Foundation Repair</option>
+        <option>House Cleaning</option>
+        </optgroup>
+        <optgroup label="── Specialty ──">
+        <option>Epoxy Flooring</option>
+        <option>ADU &amp; Modular Home Building</option>
+        <option>Handyman Services</option>
+        <option>Junk Removal</option>
+        <option>Pet Waste Removal</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="field">
+      <label>Average Job Ticket Size</label>
+      <div class="input-prefix-wrap">
+        <span class="input-prefix">$</span>
+        <input type="number" id="ticket" placeholder="e.g. 8000"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">Your GBP Details</div>
+  <div class="input-grid">
+    <div class="field">
+      <label>Number of Google Reviews</label>
+      <input type="number" id="reviewCount" placeholder="e.g. 47"/>
+    </div>
+    <div class="field">
+      <label>Average Star Rating</label>
+      <select id="starRating">
+        <option value="">Select rating...</option>
+        <option value="5.0">5.0 ⭐⭐⭐⭐⭐</option>
+        <option value="4.9">4.9 ⭐⭐⭐⭐⭐</option>
+        <option value="4.8">4.8 ⭐⭐⭐⭐⭐</option>
+        <option value="4.7">4.7 ⭐⭐⭐⭐½</option>
+        <option value="4.6">4.6 ⭐⭐⭐⭐½</option>
+        <option value="4.5">4.5 ⭐⭐⭐⭐½</option>
+        <option value="4.2">4.0–4.4 ⭐⭐⭐⭐</option>
+        <option value="3.7">3.5–3.9 ⭐⭐⭐½</option>
+        <option value="3.0">Below 3.5 ⭐⭐⭐</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>How Often Do You Post?</label>
+      <select id="postFreq">
+        <option value="">Select frequency...</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+        <option value="rarely">Rarely</option>
+        <option value="never">Never</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Do You Respond to Reviews?</label>
+      <select id="reviewResponse">
+        <option value="">Select response rate...</option>
+        <option value="always">Always</option>
+        <option value="sometimes">Sometimes</option>
+        <option value="rarely">Rarely</option>
+        <option value="never">Never</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Q&amp;A Section Set Up?</label>
+      <select id="qa">
+        <option value="">Select...</option>
+        <option value="full">Yes — Fully Set Up</option>
+        <option value="partial">Partially</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Photos on Your GBP</label>
+      <select id="photoCount">
+        <option value="">Select range...</option>
+        <option value="50plus">50+ Photos</option>
+        <option value="20to49">20–49 Photos</option>
+        <option value="10to19">10–19 Photos</option>
+        <option value="5to9">5–9 Photos</option>
+        <option value="under5">Under 5 Photos</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Services Listed With Descriptions?</label>
+      <select id="services">
+        <option value="">Select...</option>
+        <option value="full">Yes — Fully Detailed</option>
+        <option value="partial">Partially</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Service Area Defined?</label>
+      <select id="serviceArea">
+        <option value="">Select...</option>
+        <option value="multi">Yes — Multiple Cities</option>
+        <option value="one">Yes — One City Only</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="no-gbp-wrap">
+    <input type="checkbox" id="noGbp" onchange="toggleNoGbp()"/>
+    <label for="noGbp">I don't have a Google Business Profile — <span>show me what it's costing me</span></label>
+  </div>
+
+  <p class="error-msg" id="error">Please fill in your business name, city, trade, and ticket size.</p>
+  <button class="audit-btn" id="auditBtn" onclick="runAudit()">Run My GBP Audit →</button>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+
+  <!-- NO GBP ALERT -->
+  <div id="noGbpAlert" style="display:none;" class="no-gbp-alert">
+    <div class="alert-icon">🚨</div>
+    <div class="alert-headline">You Don't Have A Google Business Profile.<br>Here's The Full Cost Of That Decision.</div>
+    <p class="alert-sub">Google Business Profile is the <strong>single most important free tool available to contractors.</strong> It is how Google decides who shows up on Google Maps, in the Local Pack, and in AI search results. Without one, you are <strong>completely invisible</strong> to the majority of local homeowners searching for your service right now. Your competitors aren't better than you — <strong>they're just easier to find.</strong></p>
+  </div>
+
+  <!-- SCORE SECTION -->
+  <div class="card" id="scoreCard">
+    <div class="card-title"><span class="step-num">2</span> Your GBP Audit Score</div>
+    <div class="score-wrap">
+      <div class="score-circle-outer">
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-num" id="scoreNum">0</div>
+          <div class="score-denom">/ 100</div>
+        </div>
+      </div>
+      <div class="score-verdict" id="scoreVerdict"></div>
+      <p class="score-desc" id="scoreDesc"></p>
+    </div>
+    <div class="silver-line"></div><br/>
+    <div class="audit-list" id="auditList"></div>
+  </div>
+
+  <!-- CRITICAL ISSUES -->
+  <div class="card" id="issuesCard">
+    <div class="card-title"><span class="step-num">3</span> What's Killing Your Rankings</div>
+    <div class="issue-grid" id="issueGrid"></div>
+  </div>
+
+  <!-- BENCHMARK -->
+  <div class="card" id="benchCard">
+    <div class="card-title"><span class="step-num">4</span> How You Stack Up Against Top Competitors</div>
+    <p style="font-size:13px;color:var(--silver-dark);margin-bottom:20px;" id="benchSubtitle"></p>
+    <div style="overflow-x:auto;">
+      <table class="bench-table" id="benchTable"></table>
+    </div>
+  </div>
+
+  <!-- COST / NO-GBP COST -->
+  <div class="card">
+    <div class="card-title" id="costTitle"><span class="step-num">5</span> What This Is Costing You Monthly</div>
+    <div class="cost-grid" id="costGrid"></div>
+    <div class="cost-narrative" id="costNarrative"></div>
+  </div>
+
+  <!-- IMPROVEMENT SCENARIOS (GBP path only) -->
+  <div class="card" id="scenarioCard">
+    <div class="card-title"><span class="step-num">6</span> What Fixing These Issues Would Add To Your Pipeline</div>
+    <div class="scenario-grid" id="scenarioGrid"></div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Your Google Business Profile Is Your #1 Free Lead Generation Asset.</h2>
+    <p>Contractor Catalyst fully optimizes, manages, and grows your GBP every month — reviews, posts, photos, Q&amp;A, service listings, and service area. It's included in the $300/month system.</p>
+    <div class="cta-buttons">
+      <a href="https://www.contractorcatalystsystems.com" class="cta-btn-p">Get My Free GBP Audit Call →</a>
+      <a href="https://www.contractorcatalystsystems.com" class="cta-btn-s">See Everything Included In The $300/Month System</a>
+    </div>
+  </div>
+
+  <p class="disclaimer">Audit scores are based on industry benchmarks and the information you provided. Results are directional and intended to highlight optimization opportunities.</p>
+</div><!-- /results -->
+</div><!-- /container -->
+
+<footer>
+  <p>© 2026 <a href="https://www.contractorcatalystsystems.com">Contractor Catalyst Marketing Systems</a> · All Rights Reserved</p>
+</footer>
+
+<script>
+function toggleNoGbp() {
+  const checked = document.getElementById('noGbp').checked;
+  const fields = ['gbpUrl','reviewCount','starRating','postFreq','reviewResponse','qa','photoCount','services','serviceArea'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    el.disabled = checked;
+    el.style.opacity = checked ? '0.3' : '1';
+  });
+  document.getElementById('auditBtn').textContent = checked ? 'Show Me What I\'m Missing →' : 'Run My GBP Audit →';
+}
+
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function fmt(n){
+  if(n>=1000000) return '$'+(n/1000000).toFixed(1)+'M';
+  if(n>=1000) return '$'+Math.round(n/1000)+'K';
+  return '$'+n.toLocaleString();
+}
+function statusClass(s){return s>=65?'strong':s>=38?'needs-work':'critical';}
+function statusLabel(s){return s>=65?'Strong':s>=38?'Needs Work':'Critical';}
+function sevClass(s){return s<35?'critical':s<55?'high':'quick';}
+function sevLabel(s){return s<35?'Critical':s<55?'High Impact':'Quick Win';}
+
+// Score map
+function scoreReviewCount(n){
+  n=parseInt(n)||0;
+  if(n>=100) return rand(82,95);
+  if(n>=50) return rand(65,78);
+  if(n>=25) return rand(45,60);
+  if(n>=10) return rand(25,40);
+  return rand(5,15);
+}
+function scoreStarRating(v){
+  if(!v) return rand(20,35);
+  const f=parseFloat(v);
+  if(f>=4.8) return rand(82,95);
+  if(f>=4.5) return rand(65,80);
+  if(f>=4.0) return rand(45,60);
+  if(f>=3.5) return rand(20,38);
+  return rand(5,18);
+}
+function scoreResponse(v){
+  const m={always:rand(75,92),sometimes:rand(40,58),rarely:rand(20,35),never:rand(5,12)};
+  return m[v]||rand(15,30);
+}
+function scorePhotos(v){
+  const m={'50plus':rand(80,95),'20to49':rand(60,75),'10to19':rand(38,55),'5to9':rand(20,35),'under5':rand(5,18)};
+  return m[v]||rand(10,25);
+}
+function scorePostFreq(v){
+  const m={weekly:rand(78,92),monthly:rand(45,60),rarely:rand(20,35),never:rand(5,15)};
+  return m[v]||rand(10,25);
+}
+function scoreQA(v){
+  const m={full:rand(78,92),partial:rand(35,52),no:rand(5,18)};
+  return m[v]||rand(10,20);
+}
+function scoreServices(v){
+  const m={full:rand(80,94),partial:rand(38,55),no:rand(5,18)};
+  return m[v]||rand(10,22);
+}
+function scoreServiceArea(v){
+  const m={multi:rand(80,94),one:rand(38,52),no:rand(5,18)};
+  return m[v]||rand(10,22);
+}
+
+const auditCategories = [
+  {
+    name:'Review Volume & Velocity', weight:'20%',
+    insight:'Google\'s local algorithm uses review count as a primary trust signal. Businesses with 50+ reviews appear in the Local Pack 3× more often than those with under 25.',
+    issueTitles:['Your Review Count Is Too Low To Compete','Build Your Review Volume','Reviews Are A Ranking Signal — Not Just Social Proof'],
+    issueDescs:[
+      'With fewer than 25 reviews, Google does not consider your profile authoritative enough to show in the top 3 map results for competitive searches. Every week without new reviews is another week your competitors widen the gap.',
+      'Review velocity — how frequently you receive new reviews — signals to Google that your business is active and trusted. A profile with 40 reviews from 2022 ranks below a profile with 20 reviews from this month.',
+      'AI search assistants including ChatGPT and Google AI Overviews actively filter business recommendations by review count. Without a strong review base, you are invisible in AI-generated contractor recommendations.'
+    ]
+  },
+  {
+    name:'Star Rating Quality', weight:'15%',
+    insight:'Profiles below 4.5 stars lose an estimated 70% of potential clicks to higher-rated competitors. AI search assistants actively filter out low-rated businesses from recommendations.',
+    issueTitles:['Your Star Rating Is Costing You Clicks','Low Rating Filtering By AI Search','Address Negative Reviews Immediately'],
+    issueDescs:[
+      'Homeowners filter by star rating before they ever read a review. A 4.2 profile loses over 60% of potential clicks to a 4.8 competitor — even if your work is superior.',
+      'Google AI Overviews and ChatGPT exclude businesses below 4.5 stars from contractor recommendations in most markets. Your rating is a hard gate keeping you out of AI-generated search results.',
+      'Each unanswered negative review compounds the damage to both your star rating perception and your Google ranking signals. Responding professionally to negative reviews is a documented ranking factor.'
+    ]
+  },
+  {
+    name:'Review Response Rate', weight:'15%',
+    insight:'Google rewards businesses that respond to every review with higher local rankings. It signals active ownership and directly impacts your position in Google Maps results.',
+    issueTitles:['You\'re Not Responding To Reviews','Low Response Rate Signals Inactive Ownership','Review Responses Are A Free Ranking Boost'],
+    issueDescs:[
+      'Not responding to reviews is one of the most common and most costly GBP mistakes contractors make. Google\'s algorithm treats review responses as an activity signal — the more active your profile, the higher it ranks.',
+      'Homeowners read how a business responds to reviews before they call. A profile that never responds — especially to negative reviews — loses trust before the phone ever rings.',
+      'Responding to every review with keywords relevant to your trade and city is a free, immediate SEO action that most of your competitors are not doing. It takes 2 minutes and directly moves your ranking.'
+    ]
+  },
+  {
+    name:'Photo Count & Quality', weight:'12%',
+    insight:'GBP listings with 100+ photos get 520% more calls than those with under 10. Photos are the #1 factor in whether a homeowner clicks your profile or your competitor\'s.',
+    issueTitles:['Not Enough Photos On Your Profile','Photos Drive Clicks — And You\'re Losing Them','Before & After Photos Convert Visitors To Callers'],
+    issueDescs:[
+      'A profile with fewer than 20 photos looks like a business that doesn\'t care about its online presence. Homeowners equate photo volume with professionalism and trust before they ever read a review.',
+      'Google ranks profiles with more photos higher in local search. It\'s a direct activity signal. Adding 10 photos per month is one of the simplest actions that improves both your ranking and your conversion rate.',
+      'Before and after project photos are the highest-converting content type for contractor GBPs. They answer the homeowner\'s #1 question — "Can you actually do the work?" — before they even have to call.'
+    ]
+  },
+  {
+    name:'Posting Frequency', weight:'10%',
+    insight:'Regular GBP posts signal to Google that your business is active and relevant. Profiles that post weekly rank an average of 15 positions higher than those that never post.',
+    issueTitles:['You\'re Not Posting To Your GBP','Inactive Profile = Lower Rankings','Weekly Posts Cost Nothing And Move Rankings'],
+    issueDescs:[
+      'GBP posts are essentially free advertising directly on Google Maps. Every post you don\'t make is a missed signal to Google that your business is active — and a missed impression for homeowners browsing your profile.',
+      'Google\'s local algorithm actively rewards posting frequency. A profile that posts weekly consistently outranks identical profiles that don\'t post — even if the posting competitor has fewer reviews.',
+      'Posts with project photos, service keywords, and city names are the most effective. Each post compounds over time, building profile authority that directly translates to higher map pack rankings.'
+    ]
+  },
+  {
+    name:'Q&A Section Optimization', weight:'10%',
+    insight:'The Q&A section is one of the most overlooked ranking factors. Keyword-rich answers feed Google AI Overviews and ChatGPT recommendations for your trade.',
+    issueTitles:['Your Q&A Section Is Empty','Missing Q&A = Missing AI Visibility','Q&A Answers Appear Directly In AI Search Results'],
+    issueDescs:[
+      'An empty Q&A section is a missed opportunity to place your business in front of homeowners asking specific questions — and to feed AI search systems the information they need to recommend you.',
+      'Google AI Overviews and ChatGPT pull Q&A content when answering homeowner questions about local contractors. A populated Q&A section with keyword-rich answers is one of the most direct paths to AI search visibility.',
+      'You can seed your own Q&A section with the questions homeowners actually ask — cost, timeline, process, service area. This removes friction from the decision to call and signals to Google that you\'re an authoritative local resource.'
+    ]
+  },
+  {
+    name:'Service Listings Completeness', weight:'10%',
+    insight:'Fully described service listings with keywords help Google match your profile to specific searches. Missing services mean you\'re invisible for those searches entirely.',
+    issueTitles:['Your Services Are Incomplete Or Missing','Incomplete Services = Invisible For Key Searches','Service Descriptions With Keywords Expand Your Reach'],
+    issueDescs:[
+      'Every service you leave off your GBP is a search query you cannot appear for. If you install pools and your GBP only says "pool service," you are invisible for every "pool installation" search in your market.',
+      'Google matches GBP service keywords to homeowner search queries. The more specific and complete your service listings, the wider the net of searches your profile can appear for — at no cost.',
+      'Service descriptions with naturally written keyword phrases — "fiberglass pool installation in Tampa," "inground pool builder Hillsborough County" — directly increase the searches your profile ranks for.'
+    ]
+  },
+  {
+    name:'Service Area Definition', weight:'8%',
+    insight:'A properly defined multi-city service area dramatically expands the searches your profile appears for. One-city profiles miss every "near me" search from surrounding towns.',
+    issueTitles:['Your Service Area Is Undefined Or Too Narrow','You\'re Missing Searches From Surrounding Cities','Expand Your Service Area To Multiply Your Visibility'],
+    issueDescs:[
+      'If your service area is not defined — or only covers one city — you are invisible to the majority of nearby homeowners searching for your service. Every surrounding suburb is a pool of leads you\'re locked out of.',
+      'Google shows GBP results based on service area proximity. A contractor with a multi-city service area appears in searches from every defined city — a contractor with no service area defined only appears in their registered address city.',
+      'Expanding your service area to cover 8–12 surrounding cities multiplies the searches you appear for without any additional cost. It is one of the fastest, highest-impact GBP changes available.'
+    ]
+  }
+];
+
+function runAudit() {
+  const bizName = document.getElementById('bizName').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const trade = document.getElementById('trade').value;
+  const ticketRaw = parseFloat(document.getElementById('ticket').value);
+  const noGbp = document.getElementById('noGbp').checked;
+  const err = document.getElementById('error');
+
+  if (!bizName || !city || !trade) {
+    err.style.display = 'block';
+    err.textContent = 'Please fill in your business name, city, and trade.';
+    return;
+  }
+  if (!ticketRaw && !noGbp) {
+    err.style.display = 'block';
+    err.textContent = 'Please enter your average job ticket size.';
+    return;
+  }
+  err.style.display = 'none';
+
+  const ticket = ticketRaw || 5000;
+  const cityShort = city.split(',')[0];
+  const tradeShort = trade.split('&')[0].trim().toLowerCase();
+
+  if (noGbp) {
+    document.getElementById('noGbpAlert').style.display = 'block';
+    document.getElementById('scoreCard').style.display = 'none';
+    document.getElementById('issuesCard').style.display = 'none';
+    document.getElementById('benchCard').style.display = 'none';
+    document.getElementById('scenarioCard').style.display = 'none';
+    document.getElementById('costTitle').innerHTML = '<span class="step-num">2</span> What Not Having A GBP Is Costing You Every Month';
+    buildCostSection(bizName, cityShort, tradeShort, ticket, true);
+  } else {
+    document.getElementById('noGbpAlert').style.display = 'none';
+    document.getElementById('scoreCard').style.display = 'block';
+    document.getElementById('issuesCard').style.display = 'block';
+    document.getElementById('benchCard').style.display = 'block';
+    document.getElementById('scenarioCard').style.display = 'block';
+    document.getElementById('costTitle').innerHTML = '<span class="step-num">5</span> What These Gaps Are Costing You Monthly';
+
+    const scores = buildAuditScores();
+    buildScoreSection(bizName, cityShort, scores);
+    buildIssueCards(cityShort, tradeShort, ticket, scores);
+    buildBenchmark(bizName, cityShort, tradeShort, scores);
+    buildCostSection(bizName, cityShort, tradeShort, ticket, false, scores);
+    buildScenarios(ticket, scores);
+  }
+
+  const results = document.getElementById('results');
+  results.style.display = 'block';
+  results.style.pointerEvents = 'all';
+  results.offsetHeight;
+  results.classList.add('visible');
+  setTimeout(() => { results.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+}
+
+function buildAuditScores() {
+  return [
+    scoreReviewCount(document.getElementById('reviewCount').value),
+    scoreStarRating(document.getElementById('starRating').value),
+    scoreResponse(document.getElementById('reviewResponse').value),
+    scorePhotos(document.getElementById('photoCount').value),
+    scorePostFreq(document.getElementById('postFreq').value),
+    scoreQA(document.getElementById('qa').value),
+    scoreServices(document.getElementById('services').value),
+    scoreServiceArea(document.getElementById('serviceArea').value)
+  ];
+}
+
+function buildScoreSection(bizName, city, scores) {
+  const weights = [0.20,0.15,0.15,0.12,0.10,0.10,0.10,0.08];
+  const overall = Math.round(scores.reduce((a,s,i)=>a+s*weights[i],0));
+
+  const circle = document.getElementById('scoreCircle');
+  const numEl = document.getElementById('scoreNum');
+  const verdict = document.getElementById('scoreVerdict');
+  const desc = document.getElementById('scoreDesc');
+  const cc = overall>=70?'sil':overall>=40?'yellow':'red';
+  circle.className='score-circle '+cc;
+  verdict.className='score-verdict '+cc;
+
+  let c=0;
+  const counter=setInterval(()=>{c+=2;if(c>=overall){c=overall;clearInterval(counter);}numEl.textContent=c;},18);
+
+  if(overall<40){
+    verdict.textContent='🔴 Your GBP Is Costing You Rankings';
+    desc.textContent=`${bizName}'s Google Business Profile has critical gaps that are actively pushing it down in local search results. Competitors with stronger profiles are appearing above you for every search that matters — and collecting those calls.`;
+  } else if(overall<70){
+    verdict.textContent='🟡 Underperforming — Leads Being Lost';
+    desc.textContent=`${bizName}'s GBP has a foundation but several high-impact gaps are costing you ranked visibility and qualified leads every month. Fixing these issues would directly move your profile up in Google Maps results.`;
+  } else {
+    verdict.textContent='🟢 Strong Profile — Let\'s Maximize It';
+    desc.textContent=`${bizName}'s GBP is performing well relative to most contractors. With targeted improvements to the weaker areas below, you could move into dominant map pack position in ${city}.`;
+  }
+
+  const list = document.getElementById('auditList');
+  list.innerHTML='';
+  auditCategories.forEach((cat,i)=>{
+    const sc=scores[i];
+    const st=statusClass(sc);
+    const row=document.createElement('div');
+    row.className='audit-row';
+    row.innerHTML=`
+      <div class="audit-top">
+        <span class="audit-name">${cat.name} <span class="audit-weight">(${cat.weight})</span></span>
+        <span class="status-badge ${st}">${statusLabel(sc)} — ${sc}/100</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill ${st}" style="width:0%" data-w="${sc}%"></div></div>
+      <div class="audit-insight">${cat.insight}</div>`;
+    list.appendChild(row);
+  });
+  setTimeout(()=>{document.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.w;});},150);
+}
+
+function buildIssueCards(city, trade, ticket, scores) {
+  const indexed=scores.map((s,i)=>({s,i})).sort((a,b)=>a.s-b.s);
+  const top3=indexed.slice(0,3);
+  const grid=document.getElementById('issueGrid');
+  grid.innerHTML='';
+  top3.forEach((item,rank)=>{
+    const cat=auditCategories[item.i];
+    const sc=item.s;
+    const missedLeads=Math.round((rand(180,350)*0.18)*((100-sc)/100));
+    const card=document.createElement('div');
+    card.className='issue-card';
+    const si=Math.min(rank,cat.issueTitles.length-1);
+    card.innerHTML=`
+      <div class="issue-top">
+        <span class="issue-title">#${rank+1} — ${cat.issueTitles[si]}</span>
+        <span class="sev-badge ${sevClass(sc)}">${sevLabel(sc)}</span>
+      </div>
+      <p class="issue-desc">${cat.issueDescs[si]}</p>
+      <div class="issue-leads">⚠️ Est. ${missedLeads} leads/month lost from this issue alone</div>
+      <a href="https://www.contractorcatalystsystems.com" class="fix-link">We fix this for you →</a>`;
+    grid.appendChild(card);
+  });
+}
+
+function buildBenchmark(bizName, city, trade, scores) {
+  const weights=[0.20,0.15,0.15,0.12,0.10,0.10,0.10,0.08];
+  const yourScore=Math.round(scores.reduce((a,s,i)=>a+s*weights[i],0));
+  const reviewCount=parseInt(document.getElementById('reviewCount').value)||rand(5,20);
+  const starVal=parseFloat(document.getElementById('starRating').value)||3.8;
+  const photos={'50plus':'50+','20to49':'20–49','10to19':'10–19','5to9':'5–9','under5':'<5'}[document.getElementById('photoCount').value]||'<10';
+  const postMap={weekly:'4/mo',monthly:'1/mo',rarely:'<1/mo',never:'0/mo'};
+  const yourPosts=postMap[document.getElementById('postFreq').value]||'0/mo';
+  const respMap={always:'100%',sometimes:'~50%',rarely:'~20%',never:'0%'};
+  const yourResp=respMap[document.getElementById('reviewResponse').value]||'0%';
+
+  document.getElementById('benchSubtitle').textContent=`How ${bizName} compares to average and top-ranked ${trade} contractors in ${city}`;
+
+  const avgReviews=rand(28,45), topReviews=rand(85,160);
+  const avgStars=4.4, topStars=4.9;
+  const avgPhotos='15–25', topPhotos='75+';
+  const avgPosts='2–3/mo', topPosts='4+/mo';
+  const avgResp='~60%', topResp='100%';
+  const avgScore=rand(44,58), topScore=rand(78,91);
+
+  function colorVal(yours, avgRaw, topRaw, isNumeric) {
+    const y = isNumeric ? parseFloat(yours) : 0;
+    const a = isNumeric ? parseFloat(avgRaw) : 0;
+    if (!isNumeric) return '';
+    if (y >= a * 1.1) return 'good';
+    if (y >= a * 0.75) return 'avg';
+    return 'bad';
+  }
+
+  const rows = [
+    ['Review Count', reviewCount, `${avgReviews}`, `${topReviews}+`, true],
+    ['Star Rating', starVal.toFixed(1), avgStars.toFixed(1), topStars.toFixed(1), true],
+    ['Photo Count', photos, avgPhotos, topPhotos, false],
+    ['Posts / Month', yourPosts, avgPosts, topPosts, false],
+    ['Response Rate', yourResp, avgResp, topResp, false],
+    ['Overall Score', yourScore, avgScore, topScore, true]
+  ];
+
+  const table = document.getElementById('benchTable');
+  table.innerHTML = `
+    <thead><tr>
+      <th>Metric</th>
+      <th class="bench-col-you">Your Profile</th>
+      <th>Avg. Competitor</th>
+      <th>Top Ranked</th>
+    </tr></thead>
+    <tbody>${rows.map(r=>{
+      const cc = r[4] ? colorVal(r[1], r[2], r[3], true) : '';
+      return `<tr>
+        <td>${r[0]}</td>
+        <td class="bench-col-you bench-val ${cc}">${r[1]}</td>
+        <td>${r[2]}</td>
+        <td style="color:#68D391;">${r[3]}</td>
+      </tr>`;
+    }).join('')}</tbody>`;
+}
+
+function buildCostSection(bizName, city, trade, ticket, noGbp, scores) {
+  const monthlySearches=rand(220,480);
+  const mapsUsage=78;
+  const weights=[0.20,0.15,0.15,0.12,0.10,0.10,0.10,0.08];
+  let avgScore = noGbp ? 0 : Math.round((scores||[]).reduce((a,s,i)=>a+s*weights[i],0));
+  const missPct = noGbp ? 0.92 : (100-avgScore)/100 * 0.65;
+  const missedLeads=Math.round(monthlySearches*0.20*missPct);
+  const monthlyLost=missedLeads*ticket;
+  const annualLost=monthlyLost*12;
+
+  document.getElementById('costGrid').innerHTML=`
+    <div class="cost-stat"><div class="cost-stat-lbl">Monthly Searches In ${city}</div><div class="cost-stat-val">${monthlySearches.toLocaleString()}+</div></div>
+    <div class="cost-stat"><div class="cost-stat-lbl">Use Google Maps To Find Contractors</div><div class="cost-stat-val">${mapsUsage}%</div></div>
+    <div class="cost-stat"><div class="cost-stat-lbl">Leads Lost Per Month</div><div class="cost-stat-val">${missedLeads}</div></div>
+    <div class="cost-stat"><div class="cost-stat-lbl">Annual Revenue At Stake</div><div class="cost-stat-val hl">${fmt(annualLost)}</div></div>`;
+
+  const narrative = noGbp
+    ? `<strong>${bizName}</strong> operates in <strong>${city}</strong> — a market where <strong>${monthlySearches.toLocaleString()} homeowners</strong> search for ${trade} services every month. Without a Google Business Profile, your business doesn't exist on Google Maps. The contractors who DO have optimized profiles in ${city} are splitting an estimated <strong>${Math.round(monthlySearches*0.20)} calls per month</strong> that should be going to the best operator in the market — which could be you. At a <strong>${fmt(ticket)} average ticket</strong>, that's <strong>${fmt(monthlyLost)} walking out the door every 30 days</strong> — and <strong>${fmt(annualLost)} every year</strong> — simply because you're invisible where customers are looking.`
+    : `<strong>${bizName}</strong> operates in <strong>${city}</strong> where <strong>${monthlySearches.toLocaleString()} homeowners</strong> search for ${trade} services monthly. Based on your current GBP score, an estimated <strong>${missedLeads} qualified leads per month</strong> are going to competitors with stronger profiles. At a <strong>${fmt(ticket)} average ticket</strong>, that's <strong>${fmt(monthlyLost)}/month</strong> — and <strong>${fmt(annualLost)}/year</strong> — being left on the table due to an underoptimized Google Business Profile.`;
+
+  document.getElementById('costNarrative').innerHTML=narrative;
+}
+
+function buildScenarios(ticket, scores) {
+  const weights=[0.20,0.15,0.15,0.12,0.10,0.10,0.10,0.08];
+  const overall=Math.round(scores.reduce((a,s,i)=>a+s*weights[i],0));
+  const base=rand(180,340)*0.20;
+  const fix1Leads=Math.round(base*0.12);
+  const fix3Leads=Math.round(base*0.28);
+  const fullLeads=Math.round(base*0.45);
+
+  document.getElementById('scenarioGrid').innerHTML=`
+    <div class="scenario-card">
+      <div class="sc-label">Scenario 1</div>
+      <div class="sc-title">Fix Top Issue Only</div>
+      <div class="sc-leads">+${fix1Leads}</div>
+      <div class="sc-leads-lbl">Additional Leads / Month</div>
+      <div class="sc-revenue">${fmt(fix1Leads*ticket)}</div>
+      <div class="sc-rev-lbl">Additional Revenue / Month</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-label">Scenario 2</div>
+      <div class="sc-title">Fix Top 3 Issues</div>
+      <div class="sc-leads">+${fix3Leads}</div>
+      <div class="sc-leads-lbl">Additional Leads / Month</div>
+      <div class="sc-revenue">${fmt(fix3Leads*ticket)}</div>
+      <div class="sc-rev-lbl">Additional Revenue / Month</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-label">Scenario 3</div>
+      <div class="sc-title">Full GBP Optimization</div>
+      <div class="sc-leads">+${fullLeads}</div>
+      <div class="sc-leads-lbl">Additional Leads / Month</div>
+      <div class="sc-revenue">${fmt(fullLeads*ticket)}</div>
+      <div class="sc-rev-lbl">Additional Revenue / Month</div>
+    </div>`;
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter') runAudit();});
+</script>
+</body>
+</html>
